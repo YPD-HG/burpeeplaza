@@ -1,0 +1,29 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <!-- Dark background -->
+    <rect width="64" height="64"
+          rx="8" fill="#101010"/>
+
+    <!-- Timer ring -->
+    <path d="M36 5.3 A27 27 0 1 1 28 5.3"
+          stroke="#B5F34A"
+          stroke-width="4.5"
+          fill="none"/>
+
+    <!-- Head -->
+    <circle cx="47" cy="26" r="3.2"
+            fill="#FFFFFF"/>
+
+    <!-- Burpee figure -->
+    <path d="M15 37 L28 33 L41 29
+             L42 40 L45 40
+             M15 37 L15 40 L18 40"
+          stroke="#FFFFFF"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+
+</svg>
