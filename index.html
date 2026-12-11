@@ -2,107 +2,70 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BurpeePlaza</title>
+    <title>Burpee Plaza</title>
 
-<style>
-
-body{
-background:#000;
-color:#fff;
-font-family:monospace;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-text-align:center;
-margin:0;
-}
-
-.container{
-max-width:600px;
-padding:20px;
-}
-
-h1{
-font-size:42px;
-letter-spacing:4px;
-margin-bottom:10px;
-}
-
-.tagline{
-font-size:14px;
-opacity:0.75;
-margin-bottom:20px;
-}
-
-.protocol{
-font-size:14px;
-opacity:0.85;
-line-height:1.6;
-margin-bottom:40px;
-}
-
-.waitlist{
-font-size:16px;
-margin-bottom:40px;
-}
-
-.waitlist a{
-color:white;
-text-decoration:none;
-border-bottom:1px solid transparent;
-transition:0.2s ease;
-opacity:0.9;
-}
-
-.waitlist a:hover{
-border-bottom:1px solid white;
-opacity:1;
-}
-
-.contact{
-font-size:13px;
-opacity:0.65;
-}
-
-.contact a{
-color:white;
-text-decoration:none;
-}
-
-</style>
-
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<div class="container">
+    <main class="app">
 
-<h1>BURPEEPLAZA</h1>
+        <header class="header">
+            <h1>BURPEE<span>PLAZA</span></h1>
+        </header>
 
-<div class="tagline">
-ELIMINATE UNDISCIPLINED EFFORT
-</div>
+        <section class="timers">
 
-<div class="protocol">
-Burpee pacing protocol.<br>
-Version 1 launching soon.
-</div>
+            <!-- Main workout timer -->
+            <div class="workout-timer">
 
-<div class="waitlist">
-<a href="https://forms.gle/N8ras4u6zywVyF4k7" target="_blank">
-Join the waiting list
-</a>
-</div>
+                <p class="label">WORKOUT DURATION</p>
 
-<div class="contact">
-Contact: <a href="mailto:contact@burpeeplaza.com">contact@burpeeplaza.com</a>
-</div>
+                <input id="main-timer" class="editable-timer" type="text" value="20:00" maxlength="5" autocomplete="off"
+                    spellcheck="false" aria-label="Workout duration">
 
-</div>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <!-- Burpee interval timer -->
+            <div class="interval-timer">
+
+                <p class="label">BURPEE INTERVAL</p>
+
+                <div class="timer-circle">
+
+                    <input id="interval-timer" class="editable-timer" type="text" inputmode="numeric" value="10"
+                        maxlength="2" autocomplete="off" aria-label="Burpee interval in seconds">
+
+                    <p class="unit">SECONDS</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="controls">
+
+            <button id="pause-btn">
+                START WORKOUT
+            </button>
+
+            <button id="end-btn">
+                END WORKOUT
+            </button>
+
+        </section>
+        <footer class="creator">ydk.</footer>
+    </main>
 
 </body>
 

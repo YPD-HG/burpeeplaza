@@ -1,0 +1,353 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #101010;
+    --surface: #242424;
+    --accent: #b5f34a;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100dvh;
+}
+
+.app {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100dvh;
+    margin: auto;
+    padding: 32px 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+/* Branding */
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header span {
+    color: var(--accent);
+}
+
+/* Timer layout */
+
+.timers {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.workout-timer,
+.interval-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* Main timer */
+
+#main-timer {
+    font-size: clamp(64px, 12vw, 180px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.progress-track {
+    width: 90%;
+    max-width: 500px;
+    height: 7px;
+    background: var(--surface);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 92%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+}
+
+/* Interval timer */
+
+.timer-circle {
+    width: clamp(220px, 32vw, 420px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--accent) 0% 40%,
+        var(--surface) 40% 100%
+    );
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    background: var(--background);
+}
+
+#interval-timer,
+.unit {
+    position: relative;
+}
+
+#interval-timer {
+    font-size: clamp(96px, 15vw, 200px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.unit {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+/* Controls */
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+button {
+    min-height: 68px;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#pause-btn {
+    background: var(--accent);
+    color: var(--background);
+}
+
+#end-btn {
+    background: var(--surface);
+    color: var(--text);
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+/* Laptop and desktop layout */
+
+@media (min-width: 760px) {
+
+    .app {
+        padding: 40px;
+    }
+
+    .timers {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    button {
+        min-height: 80px;
+    }
+}
+
+
+/* High visibility workout interface */
+
+.label {
+    color: #dddddd;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#main-timer {
+    font-size: clamp(64px, 22vw, 112px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+#interval-timer {
+    color: var(--accent);
+    font-size: clamp(100px, min(45vw, 23dvh), 200px);
+    font-weight: 900;
+    line-height: 0.95;
+}
+
+.timer-circle {
+    width: min(100%, 80vw, 43dvh);
+}
+
+.timer-circle::before {
+    inset: 10px;
+}
+
+.unit {
+    color: #dddddd;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.progress-track {
+    height: 10px;
+}
+
+.timers {
+    gap: 24px;
+}
+
+/* Larger screens */
+
+@media (min-width: 760px) {
+
+    .app {
+        max-width: 1800px;
+        padding: 24px 40px;
+        gap: 20px;
+    }
+
+    .timers {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+    }
+
+    #main-timer {
+        font-size: clamp(76px, 11vw, 180px);
+    }
+
+    #interval-timer {
+        font-size: clamp(
+            140px,
+            min(22vw, 36dvh),
+            320px
+        );
+    }
+
+    .timer-circle {
+        width: min(100%, 55vw, 62dvh, 600px);
+    }
+
+    .timer-circle::before {
+        inset: 12px;
+    }
+
+    .label {
+        font-size: 20px;
+    }
+
+    .unit {
+        font-size: 18px;
+    }
+}
+
+
+/* Editable timer numbers */
+
+.editable-timer {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    font-family: inherit;
+    cursor: text;
+    caret-color: var(--accent);
+}
+
+#main-timer {
+    color: #ffffff;
+}
+
+#interval-timer {
+    color: var(--accent);
+    width: 86%;
+}
+
+.editable-timer:read-only {
+    pointer-events: none;
+    cursor: default;
+}
+
+.workout-timer,
+.interval-timer {
+    min-width: 0;
+}
+
+.creator {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+    user-select: none;
+}
+
+.creator {
+    text-align: right;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #7a7a7a;
+    padding: 4px 0 0 0;
+    user-select: none;
+    opacity: 0.8;
+}
