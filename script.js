@@ -154,7 +154,7 @@ function formatTime(seconds) {
     const remaining = seconds % 60;
 
     return String(minutes).padStart(2, "0") + ":" +
-           String(remaining).padStart(2, "0");
+        String(remaining).padStart(2, "0");
 }
 
 
@@ -238,7 +238,7 @@ function startWorkout() {
 
     try {
         const Audio = window.AudioContext ||
-                      window.webkitAudioContext;
+            window.webkitAudioContext;
 
         audioContext ??= new Audio();
         audioContext.resume().catch(console.warn);

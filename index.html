@@ -5,67 +5,267 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Burpee Plaza</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <title>BurpeePlaza — Every Second Counts</title>
+
+    <meta name="description"
+        content="A minimal workout timer designed for burpee training. Set your pace and stay on rhythm.">
+
+    <link rel="stylesheet" href="landing.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
 
-    <main class="app">
+    <header class="navbar">
 
-        <header class="header">
-            <img src="./favicon.svg" alt="BurpeePlaza" class="brand-icon" width="32" height="32">
-        </header>
+        <a href="/" class="brand">
+            <img src="favicon.svg" alt="">
+            <span>BurpeePlaza</span>
+        </a>
 
-        <section class="timers">
+        <nav>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+            <a href="timer.html" class="button button-small">
+                Open Timer
+            </a>
+        </nav>
 
-            <!-- Main workout timer -->
-            <div class="workout-timer">
+    </header>
 
-                <p class="label">WORKOUT DURATION</p>
+    <main>
 
-                <input id="main-timer" class="editable-timer" type="text" value="20:00" maxlength="5" autocomplete="off"
-                    spellcheck="false" aria-label="Workout duration">
+        <section class="hero">
 
-                <div class="progress-track">
-                    <div class="progress-fill"></div>
+            <div class="hero-content">
+
+                <h1>A focused timer for<br>
+                    burpee workouts.</h1>
+
+                <p>
+                    Set your pace. Stay on rhythm.<br>
+                    Make every second count.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="timer.html" class="button">
+                        Start Workout <span>→</span>
+                    </a>
+
+                    <a href="#how-it-works" class="secondary-link">
+                        How It Works
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 5v14M6 13l6 6 6-6" />
+                        </svg>
+                    </a>
+
                 </div>
 
             </div>
 
-            <!-- Burpee interval timer -->
-            <div class="interval-timer">
 
-                <p class="label">BURPEE INTERVAL</p>
+            <div class="hero-visual">
 
-                <div class="timer-circle">
+                <svg class="burpee-animation" viewBox="0 0 400 400" role="img"
+                    aria-label="Animated figure performing burpees">
 
-                    <input id="interval-timer" class="editable-timer" type="text" inputmode="numeric" value="10"
-                        maxlength="2" autocomplete="off" aria-label="Burpee interval in seconds">
+                    <!-- Timer background ring -->
+                    <circle cx="200" cy="200" r="180" class="ring-track" />
 
-                    <p class="unit">SECONDS</p>
+                    <!-- Animated countdown ring -->
+                    <circle cx="200" cy="200" r="180" class="ring-progress" pathLength="100"
+                        transform="rotate(-90 200 200)" />
 
-                </div>
+                    <!-- Animated athlete -->
+                    <g class="athlete" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
 
+                        <!-- Head -->
+                        <circle cx="200" cy="119" r="12" fill="#ffffff" stroke="none">
+
+                            <animate attributeName="cx" values="200;220;260;270;270;260;220;200;200;200;200"
+                                keyTimes="0;.12;.24;.34;.44;.54;.66;.78;.86;.94;1" dur="4s" repeatCount="indefinite" />
+
+                            <animate attributeName="cy" values="119;174;213;232;213;213;174;119;91;119;119"
+                                keyTimes="0;.12;.24;.34;.44;.54;.66;.78;.86;.94;1" dur="4s" repeatCount="indefinite" />
+
+                        </circle>
+
+                        <!-- Torso -->
+                        <path stroke-width="16" d="M200 141 L200 199">
+
+                            <animate attributeName="d" values="
+                    M200 141 L200 199;
+                    M210 193 L177 229;
+                    M240 224 L186 236;
+                    M250 246 L195 252;
+                    M250 224 L195 236;
+                    M240 224 L186 236;
+                    M210 193 L177 229;
+                    M200 141 L200 199;
+                    M200 113 L200 171;
+                    M200 141 L200 199;
+                    M200 141 L200 199" keyTimes="0;.12;.24;.34;.44;.54;.66;.78;.86;.94;1" dur="4s"
+                                repeatCount="indefinite" />
+
+                        </path>
+
+                        <!-- Arms -->
+                        <path stroke-width="10" d="M200 145 L214 176 L210 205">
+
+                            <animate attributeName="d" values="
+                    M200 145 L214 176 L210 205;
+                    M210 193 L235 230 L255 280;
+                    M240 224 L252 252 L255 280;
+                    M250 246 L227 262 L255 280;
+                    M250 224 L252 252 L255 280;
+                    M240 224 L252 252 L255 280;
+                    M210 193 L235 230 L255 280;
+                    M200 145 L220 124 L225 98;
+                    M200 117 L222 94 L222 66;
+                    M200 145 L214 176 L210 205;
+                    M200 145 L214 176 L210 205" keyTimes="0;.12;.24;.34;.44;.54;.66;.78;.86;.94;1" dur="4s"
+                                repeatCount="indefinite" />
+
+                        </path>
+
+                        <!-- Legs -->
+                        <path stroke-width="12" d="M200 199 L200 239 L200 280 L216 280">
+
+                            <animate attributeName="d" values="
+                    M200 199 L200 239 L200 280 L216 280;
+                    M177 229 L211 247 L190 280 L207 280;
+                    M186 236 L147 254 L107 277 L97 280;
+                    M195 252 L150 266 L107 277 L97 280;
+                    M195 236 L150 254 L107 277 L97 280;
+                    M186 236 L147 254 L107 277 L97 280;
+                    M177 229 L211 247 L190 280 L207 280;
+                    M200 199 L200 239 L200 280 L216 280;
+                    M200 171 L200 211 L200 252 L216 252;
+                    M200 199 L200 239 L200 280 L216 280;
+                    M200 199 L200 239 L200 280 L216 280" keyTimes="0;.12;.24;.34;.44;.54;.66;.78;.86;.94;1" dur="4s"
+                                repeatCount="indefinite" />
+
+                        </path>
+
+                    </g>
+
+                    <!-- Static figure for reduced-motion preference -->
+                    <g class="athlete-static" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"
+                        fill="none">
+
+                        <circle cx="260" cy="213" r="12" fill="#ffffff" stroke="none" />
+
+                        <path d="M240 224 L186 236" stroke-width="16" />
+
+                        <path d="M240 224 L252 252 L255 280" stroke-width="10" />
+
+                        <path d="M186 236 L147 254 L107 277 L97 280" stroke-width="12" />
+
+                    </g>
+
+                    <!-- Subtle ground line -->
+                    <line x1="85" y1="288" x2="315" y2="288" stroke="#303030" stroke-width="2" stroke-linecap="round" />
+
+                </svg>
+
+            </div>
+
+
+        </section>
+
+        <section class="features">
+
+            <div class="feature">
+                <span class="feature-icon">ϟ</span>
+                Precise Pacing
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">⛶</span>
+                Distraction-Free
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">◎</span>
+                Built for Burpees
             </div>
 
         </section>
 
-        <section class="controls">
+        <section id="how-it-works" class="info-section">
 
-            <button id="pause-btn">
-                START WORKOUT
-            </button>
+            <span class="eyebrow">HOW IT WORKS</span>
 
-            <button id="end-btn">
-                END WORKOUT
-            </button>
+            <h2>Find your rhythm.</h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <span>01</span>
+                    <h3>Set your duration.</h3>
+                    <p>Decide how long you want to train.</p>
+                </div>
+
+                <div class="step">
+                    <span>02</span>
+                    <h3>Set your interval.</h3>
+                    <p>Choose the time between your burpees.</p>
+                </div>
+
+                <div class="step">
+                    <span>03</span>
+                    <h3>Start moving.</h3>
+                    <p>Follow the timer and maintain your pace.</p>
+                </div>
+
+            </div>
+
+            <a href="timer.html" class="button">
+                Open Timer →
+            </a>
 
         </section>
-        <footer class="creator">ydk.</footer>
+
+
+        <section id="about" class="info-section about">
+
+            <span class="eyebrow">ABOUT BURPEEPLAZA</span>
+
+            <h2>Less distraction.<br>More burpees.</h2>
+
+            <p class="about-intro">
+                A simple training tool built around one movement.
+                No unnecessary complexity. Just you, your pace,
+                and your next burpee.
+            </p>
+
+            <div class="creator-note">
+                <p class="creator-kicker">A note from the creator</p>
+
+                <p class="creator-copy">
+                    BurpeePlaza is a tribute to a practice that has shaped my life.
+                    Built with care, from one practitioner to another.
+                </p>
+
+                <span class="signature">— ydk.</span>
+
+                <p class="contact-line">
+                    For feedback, ideas, or simply a conversation,
+                    reach out at
+                    <a href="mailto:contact@burpeeplaza.com">contact@burpeeplaza.com</a>
+                </p>
+            </div>
+
+        </section>
+
+
     </main>
+
+    <footer>
+        <span>BurpeePlaza</span>
+    </footer>
 
 </body>
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Burpee Plaza</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="header">
+            <img src="./favicon.svg" alt="BurpeePlaza" class="brand-icon" width="32" height="32">
+        </header>
+
+        <section class="timers">
+
+            <!-- Main workout timer -->
+            <div class="workout-timer">
+
+                <p class="label">WORKOUT DURATION</p>
+
+                <input id="main-timer" class="editable-timer" type="text" value="20:00" maxlength="5" autocomplete="off"
+                    spellcheck="false" aria-label="Workout duration">
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <!-- Burpee interval timer -->
+            <div class="interval-timer">
+
+                <p class="label">BURPEE INTERVAL</p>
+
+                <div class="timer-circle">
+
+                    <input id="interval-timer" class="editable-timer" type="text" inputmode="numeric" value="10"
+                        maxlength="2" autocomplete="off" aria-label="Burpee interval in seconds">
+
+                    <p class="unit">SECONDS</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="controls">
+
+            <button id="pause-btn">
+                START WORKOUT
+            </button>
+
+            <button id="end-btn">
+                END WORKOUT
+            </button>
+
+        </section>
+    </main>
+
+</body>
+
+</html>
