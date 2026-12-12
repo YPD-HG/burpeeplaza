@@ -1,0 +1,290 @@
+
+/* =========================================
+   BURPEEPLAZA — MOBILE WORKOUT INTERFACE
+   ========================================= */
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+/* Main application */
+
+.app {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+
+    padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+/* Minimal branding */
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header .brand-icon {
+    width: 28px;
+    height: 28px;
+    max-width: 28px;
+    max-height: 28px;
+}
+
+/* Timer layout */
+
+.timers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+
+    flex: 1;
+    align-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.workout-timer,
+.interval-timer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
+
+/* Labels */
+
+.label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #dddddd;
+    text-align: center;
+}
+
+/* Main workout timer */
+
+#main-timer {
+    width: 100%;
+    font-size: clamp(56px, 21vw, 120px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Workout progress bar */
+
+.progress-track {
+    width: 92%;
+    max-width: 400px;
+    height: 7px;
+    border-radius: 20px;
+}
+
+/* Circular interval timer */
+
+.timer-circle {
+    width: min(86vw, 43dvh, 400px);
+    aspect-ratio: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-circle::before {
+    inset: 8px;
+}
+
+/* Interval number */
+
+#interval-timer {
+    width: 86%;
+
+    font-size: clamp(
+        80px,
+        min(40vw, 23dvh),
+        180px
+    );
+
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+/* Workout controls */
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.controls button {
+    width: 100%;
+    min-height: 60px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    touch-action: manipulation;
+}
+
+#pause-btn {
+    background: var(--accent);
+    color: var(--background);
+}
+
+#end-btn {
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* Compact phones */
+
+@media (max-height: 680px)
+       and (orientation: portrait) {
+
+    .app {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .timers {
+        gap: 16px;
+    }
+
+    .workout-timer,
+    .interval-timer {
+        gap: 8px;
+    }
+
+    #main-timer {
+        font-size: clamp(56px, 19vw, 90px);
+    }
+
+    .timer-circle {
+        width: min(80vw, 36dvh, 320px);
+    }
+
+    #interval-timer {
+        font-size: clamp(
+            70px,
+            min(34vw, 20dvh),
+            140px
+        );
+    }
+
+    .controls button {
+        min-height: 52px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile landscape */
+
+@media (orientation: landscape)
+       and (max-height: 600px) {
+
+    .app {
+        padding: 10px 20px;
+        gap: 8px;
+    }
+
+    .timers {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.1fr);
+
+        max-width: 900px;
+        gap: 20px;
+    }
+
+    .workout-timer,
+    .interval-timer {
+        gap: 8px;
+    }
+
+    #main-timer {
+        font-size: clamp(48px, 10vw, 110px);
+    }
+
+    .timer-circle {
+        width: min(36vw, 52dvh, 320px);
+    }
+
+    #interval-timer {
+        font-size: clamp(
+            60px,
+            min(20vw, 27dvh),
+            160px
+        );
+    }
+
+    .timer-circle::before {
+        inset: 6px;
+    }
+
+    .label {
+        font-size: 11px;
+    }
+
+    .unit {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr 1fr;
+        max-width: 700px;
+        gap: 12px;
+    }
+
+    .controls button {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    .header .brand-icon {
+        width: 22px;
+        height: 22px;
+    }
+}

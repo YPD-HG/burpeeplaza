@@ -1,0 +1,294 @@
+ 
+/* =========================================
+   BURPEEPLAZA — MOBILE LANDING PAGE
+   ========================================= */
+
+body {
+    overflow-x: hidden;
+}
+
+/* Navigation */
+
+.navbar {
+    width: 100%;
+    padding: 20px;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 19px;
+    gap: 8px;
+}
+
+.brand img {
+    width: 28px;
+    height: 28px;
+}
+
+nav {
+    gap: 0;
+}
+
+nav > a:not(.button) {
+    display: none;
+}
+
+.button-small {
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: 9px;
+}
+
+/* Hero section */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: auto;
+    width: 100%;
+
+    padding: 24px 24px 48px;
+    gap: 28px;
+
+    text-align: center;
+}
+
+/* Animated burpee illustration */
+
+.hero-visual {
+    order: -1;
+    width: 100%;
+}
+
+.hero-visual svg {
+    width: min(68vw, 260px);
+    height: auto;
+    max-width: 260px;
+}
+
+/* Hero typography */
+
+.hero-content {
+    width: 100%;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 8.5vw, 48px);
+    line-height: 1.12;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 br {
+    display: none;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+/* Hero buttons */
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.hero-actions .button {
+    width: 100%;
+    max-width: 380px;
+    min-height: 58px;
+    font-size: 17px;
+    border-radius: 12px;
+}
+
+.secondary-link {
+    font-size: 14px;
+    gap: 8px;
+}
+
+/* Feature strip */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 24px 16px 36px;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--muted);
+}
+
+.feature + .feature {
+    border-left: 1px solid var(--border);
+}
+
+.feature-icon {
+    font-size: 25px;
+    color: var(--text);
+}
+
+/* Information sections */
+
+.info-section {
+    width: 100%;
+    padding: 48px 24px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.info-section h2 {
+    margin-top: 16px;
+    font-size: clamp(32px, 8vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.3px;
+}
+
+/* How it works */
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 36px 0;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 16px;
+    row-gap: 8px;
+}
+
+.step > span {
+    grid-row: span 2;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.step h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.step p {
+    grid-column: 2;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#how-it-works > .button {
+    width: 100%;
+    max-width: 380px;
+    min-height: 56px;
+    font-size: 16px;
+}
+
+/* About */
+
+.about {
+    max-width: 100%;
+}
+
+.about .about-intro {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Creator note */
+
+.creator-note {
+    margin-top: 40px;
+    padding-top: 28px;
+}
+
+.about .creator-kicker {
+    margin: 0;
+    font-size: 13px;
+    color: #dddddd;
+}
+
+.about .creator-copy {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.signature {
+    display: block;
+    margin-top: 20px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #888888;
+}
+
+.about .contact-line {
+    margin-top: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-line a {
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+footer {
+    padding: 24px;
+    font-size: 12px;
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+
+    .navbar {
+        padding: 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .button-small {
+        padding: 10px 12px;
+    }
+
+    .hero {
+        padding: 20px 20px 36px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-visual svg {
+        max-width: 210px;
+    }
+}
