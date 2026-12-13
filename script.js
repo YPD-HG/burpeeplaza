@@ -22,7 +22,8 @@ let timer = null;
 let lastBeep = 0;
 let state = "idle";
 let audioContext;
-
+let wakeLock = null;
+let wakeLockPending = false;
 
 // Directly edit the timer numbers
 
@@ -223,6 +224,65 @@ function tick(now = performance.now()) {
     }
 }
 
+// Keep the screen awake during a workout
+
+async function requestWakeLock() {
+
+    if (
+        !("wakeLock" in navigator) ||
+        state !== "running" ||
+        document.visibilityState !== "visible" ||
+        wakeLockPending ||
+        (wakeLock && !wakeLock.released)
+    ) {
+        return;
+    }
+
+    wakeLockPending = true;
+
+    try {
+
+        const lock = await navigator.wakeLock.request("screen");
+
+        if (
+            state !== "running" ||
+            document.visibilityState !== "visible"
+        ) {
+            await lock.release();
+            return;
+        }
+
+        wakeLock = lock;
+
+        lock.addEventListener("release", () => {
+            if (wakeLock === lock) {
+                wakeLock = null;
+            }
+        });
+
+    } catch (error) {
+        console.warn("Screen wake lock unavailable", error);
+    } finally {
+        wakeLockPending = false;
+    }
+}
+
+
+// Restore normal screen behaviour
+
+async function releaseWakeLock() {
+
+    if (!wakeLock) return;
+
+    const lock = wakeLock;
+    wakeLock = null;
+
+    try {
+        await lock.release();
+    } catch (error) {
+        console.warn("Wake lock release failed", error);
+    }
+}
 
 // Start or resume workout
 
@@ -249,6 +309,11 @@ function startWorkout() {
 
     startedAt = performance.now();
     state = "running";
+
+    startedAt = performance.now();
+    state = "running";
+
+    requestWakeLock();
 
     lockTimers(true);
 
@@ -277,6 +342,8 @@ function pauseWorkout() {
 
     state = "paused";
 
+    releaseWakeLock();
+
     pauseBtn.textContent = "RESUME";
 }
 
@@ -291,6 +358,8 @@ function endWorkout() {
     elapsed = 0;
     lastBeep = 0;
     state = "idle";
+
+    releaseWakeLock();
 
     pauseBtn.textContent = "START WORKOUT";
 
@@ -317,6 +386,18 @@ pauseBtn.addEventListener("click", () => {
 
 endBtn.addEventListener("click", endWorkout);
 
+// Restore wake lock when returning to the timer
+
+document.addEventListener("visibilitychange", () => {
+
+    if (
+        document.visibilityState === "visible" &&
+        state === "running"
+    ) {
+        requestWakeLock();
+    }
+
+});
 
 // Initial display
 
